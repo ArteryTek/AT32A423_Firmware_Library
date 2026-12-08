@@ -39,7 +39,7 @@
   <name>AT32A423xx_v2</name>                                        <!-- name of part-->
   <series>AT32A423</series>                                         <!-- device series the device belongs to -->
   <version>1.0</version>                                          <!-- version of this description, adding CMSIS-SVD 1.1 tags -->
-  <description>ARM 32-bit Cortex-M4 Microcontroller based device, CPU clock up to 288MHz, etc. </description>
+  <description>ARM 32-bit Cortex-M4 Microcontroller based device, CPU clock up to 150MHz, etc. </description>
   <licenseText>                                                   <!-- this license text will appear in header file. \n force line breaks -->
     ARM Limited (ARM) is supplying this software for use with Cortex-M\n
     processor based microcontroller, but can be equally used for other\n
@@ -81,11 +81,6 @@
         <size>0x1000</size>
         <usage>registers</usage>
       </addressBlock>
-      <interrupt>
-        <name>XMC</name>
-        <description>XMC global interrupt</description>
-        <value>48</value>
-      </interrupt>
       <registers>
         <register>
           <name>BK1CTRL1</name>
@@ -4002,24 +3997,24 @@
         <description>ERTC Global interrupt connect to EXINT line22</description>
         <value>3</value>
       </interrupt>
-	  <interrupt>
+      <interrupt>
         <name>I2C1_EVT</name>
-        <description>I2C1_EVT interrupt connect to EXINT line23</description>
+        <description>I2C1 wakeup interrupt connect to EXINT line23</description>
         <value>31</value>
       </interrupt>
 	  <interrupt>
         <name>USART1</name>
-        <description>ERTC Global interrupt connect to EXINT line25</description>
+        <description>USART1 wakeup interrupt connect to EXINT line25</description>
         <value>37</value>
       </interrupt>
 	  <interrupt>
         <name>USART2</name>
-        <description>ERTC Global interrupt connect to EXINT line26</description>
+        <description>USART2 wakeup interrupt connect to EXINT line26</description>
         <value>38</value>
       </interrupt>
 	  <interrupt>
         <name>USART3</name>
-        <description>USART3 Global interrupt connect to EXINT line28</description>
+        <description>USART3 wakeup interrupt connect to EXINT line28</description>
         <value>39</value>
       </interrupt>
       <registers>
@@ -4158,7 +4153,7 @@
               <bitOffset>22</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
-			<field>
+            <field>
               <name>INTEN23</name>
               <description>Interrupt enable or disable on line 23</description>
               <bitOffset>23</bitOffset>
@@ -4319,7 +4314,7 @@
               <bitOffset>22</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
-			<field>
+            <field>
               <name>EVTEN23</name>
               <description>Event enable or disable on line 23</description>
               <bitOffset>23</bitOffset>
@@ -4804,13 +4799,13 @@
             </field>
 			<field>
               <name>SWT23</name>
-              <description>Software triggle on line 233</description>
+              <description>Software triggle on line 23</description>
               <bitOffset>23</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
 			<field>
               <name>SWT25</name>
-              <description>Software triggle on line 255</description>
+              <description>Software triggle on line 25</description>
               <bitOffset>25</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
@@ -5035,6 +5030,11 @@
         <name>DMA1_Channel7</name>
         <description>DMA1 Channel7 global interrupt</description>
         <value>17</value>
+      </interrupt>
+	  <interrupt>
+        <name>DMAMUX</name>
+        <description>DMAMUX interrupt</description>
+        <value>94</value>
       </interrupt>
       <registers>
         <register>
@@ -7144,802 +7144,40 @@
     <peripheral derivedFrom="DMA1">
       <name>DMA2</name>
       <baseAddress>0x40026400</baseAddress>
-    </peripheral>
-    <peripheral>
-      <name>SDIO1</name>
-      <description>Secure digital input/output
-      interface</description>
-      <groupName>SDIO</groupName>
-      <baseAddress>0x4002C400</baseAddress>
-      <addressBlock>
-        <offset>0x0</offset>
-        <size>0x400</size>
-        <usage>registers</usage>
-      </addressBlock>
       <interrupt>
-        <name>SDIO1</name>
-        <description>SDIO1 global interrupt</description>
-        <value>49</value>
+        <name>DMA2_Channel1</name>
+        <description>DMA2 Channel1 global interrupt</description>
+        <value>56</value>
       </interrupt>
-      <registers>
-        <register>
-          <name>PWRCTRL</name>
-          <displayName>PWRCTRL</displayName>
-          <description>Bits 1:0 = PWRCTRL: Power supply control
-          bits</description>
-          <addressOffset>0x0</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>PS</name>
-              <description>Power switch</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>2</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>CLKCTRL</name>
-          <displayName>CLKCTRL</displayName>
-          <description>SD clock control register
-          (SDIO_CLKCTRL)</description>
-          <addressOffset>0x4</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>CLKDIV</name>
-              <description>Clock division</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-            <field>
-              <name>CLKOEN</name>
-              <description>Clock output enable</description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>PWRSVEN</name>
-              <description>Power saving mode enable</description>
-              <bitOffset>9</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>BYPSEN</name>
-              <description>Clock divider bypass enable
-              bit</description>
-              <bitOffset>10</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>BUSWS</name>
-              <description>Bus width selection </description>
-              <bitOffset>11</bitOffset>
-              <bitWidth>2</bitWidth>
-            </field>
-            <field>
-              <name>CLKEDS</name>
-              <description>SDIO_CK edge selection bit</description>
-              <bitOffset>13</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>HFCEN</name>
-              <description>Hardware flow control enable</description>
-              <bitOffset>14</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>CLKDIV98</name>
-              <description>Clock divide factor bit9 and bit8</description>
-              <bitOffset>15</bitOffset>
-              <bitWidth>2</bitWidth>
-            </field>            
-          </fields>
-        </register>
-        <register>
-          <name>ARGU</name>
-          <displayName>ARGU</displayName>
-          <description>Bits 31:0 = : Command argument</description>
-          <addressOffset>0x8</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>ARGU</name>
-              <description>Command argument</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>CMDCTRL</name>
-          <displayName>CMDCTRL</displayName>
-          <description>SDIO command control register
-          (SDIO_CMDCTRL)</description>
-          <addressOffset>0xC</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>CMDIDX</name>
-              <description>CMDIDX</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>6</bitWidth>
-            </field>
-            <field>
-              <name>RSPWT</name>
-              <description>Wait for response</description>
-              <bitOffset>6</bitOffset>
-              <bitWidth>2</bitWidth>
-            </field>
-            <field>
-              <name>INTWT</name>
-              <description>CCSM wait for interrupt</description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>PNDWT</name>
-              <description>CCSM wait for end of transfer</description>
-              <bitOffset>9</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>CCSMEN</name>
-              <description>Command channel state machine</description>
-              <bitOffset>10</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>IOSUSP</name>
-              <description>SD I/O suspend command</description>
-              <bitOffset>11</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>RSPCMD</name>
-          <displayName>RSPCMD</displayName>
-          <description>SDIO command register</description>
-          <addressOffset>0x10</addressOffset>
-          <size>0x20</size>
-          <access>read-only</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>RSPCMD</name>
-              <description>RSPCMD</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>6</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>RSP1</name>
-          <displayName>RSP1</displayName>
-          <description>Bits 31:0 = CARDSTATUS1</description>
-          <addressOffset>0x14</addressOffset>
-          <size>0x20</size>
-          <access>read-only</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>CARDSTS1</name>
-              <description>CARDSTATUS1</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>RSP2</name>
-          <displayName>RSP2</displayName>
-          <description>Bits 31:0 = CARDSTATUS2</description>
-          <addressOffset>0x18</addressOffset>
-          <size>0x20</size>
-          <access>read-only</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>CARDSTS2</name>
-              <description>CARDSTATUS2</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>RSP3</name>
-          <displayName>RSP3</displayName>
-          <description>Bits 31:0 = CARDSTATUS3</description>
-          <addressOffset>0x1C</addressOffset>
-          <size>0x20</size>
-          <access>read-only</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>CARDSTS2</name>
-              <description>CARDSTATUS3</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>RSP4</name>
-          <displayName>RSP4</displayName>
-          <description>Bits 31:0 = CARDSTATUS4</description>
-          <addressOffset>0x20</addressOffset>
-          <size>0x20</size>
-          <access>read-only</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>CARDSTS2</name>
-              <description>CARDSTATUS4</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>DTTMR</name>
-          <displayName>DTTMR</displayName>
-          <description>Bits 31:0 = TIMEOUT: Data timeout
-          period</description>
-          <addressOffset>0x24</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>TIMEOUT</name>
-              <description>Data timeout period</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>DTLEN</name>
-          <displayName>DTLEN</displayName>
-          <description>Bits 24:0 = DATALENGTH: Data length
-          value</description>
-          <addressOffset>0x28</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>DTLEN</name>
-              <description>Data length value</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>25</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>DTCTRL</name>
-          <displayName>DTCTRL</displayName>
-          <description>SDIO data control register
-          (SDIO_DCTRL)</description>
-          <addressOffset>0x2C</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>TFREN</name>
-              <description>DTEN</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>TFRDIR</name>
-              <description>DTDIR</description>
-              <bitOffset>1</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>TFRMODE</name>
-              <description>DTMODE</description>
-              <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DMAEN</name>
-              <description>DMAEN</description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>BLKSIZE</name>
-              <description>DBLOCKSIZE</description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>4</bitWidth>
-            </field>
-            <field>
-              <name>RDWTSTART</name>
-              <description>PWSTART</description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>RDWTSTOP</name>
-              <description>PWSTOP</description>
-              <bitOffset>9</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>RDWTMODE</name>
-              <description>RWMOD</description>
-              <bitOffset>10</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>IOEN</name>
-              <description>SD I/O function enable</description>
-              <bitOffset>11</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>DTCNT</name>
-          <displayName>DTCNT</displayName>
-          <description>Bits 24:0 = DATACOUNT: Data count
-          value</description>
-          <addressOffset>0x30</addressOffset>
-          <size>0x20</size>
-          <access>read-only</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>CNT</name>
-              <description>Data count value</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>25</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>STS</name>
-          <displayName>STS</displayName>
-          <description>SDIO status register
-          (SDIO_STA)</description>
-          <addressOffset>0x34</addressOffset>
-          <size>0x20</size>
-          <access>read-only</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>CMDFAIL</name>
-              <description>Command crc fail</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DTFAIL</name>
-              <description>Data crc fail</description>
-              <bitOffset>1</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>CMDTIMEOUT</name>
-              <description>Command timeout</description>
-              <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DTTIMEOUT</name>
-              <description>Data timeout</description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>TXERRU</name>
-              <description>Tx under run error</description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>RXERRO</name>
-              <description>Rx over run error</description>
-              <bitOffset>5</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>CMDRSPCMPL</name>
-              <description>Command response complete</description>
-              <bitOffset>6</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>CMDCMPL</name>
-              <description>Command sent</description>
-              <bitOffset>7</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DTCMPL</name>
-              <description>Data sent</description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>SBITERR</name>
-              <description>Start bit error</description>
-              <bitOffset>9</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DTBLKCMPL</name>
-              <description>Data block sent</description>
-              <bitOffset>10</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DOCMD</name>
-              <description>Command transfer in progress</description>
-              <bitOffset>11</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DOTX</name>
-              <description>Data transmit in progress</description>
-              <bitOffset>12</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DORX</name>
-              <description>Data receive in progress</description>
-              <bitOffset>13</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>TXBUFH</name>
-              <description>Tx buffer half empty</description>
-              <bitOffset>14</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>RXBUFH</name>
-              <description>Rx buffer half empty</description>
-              <bitOffset>15</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>TXBUFF</name>
-              <description>Tx buffer full</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>RXBUFF</name>
-              <description>Rx buffer full</description>
-              <bitOffset>17</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>TXBUFE</name>
-              <description>Tx buffer empty</description>
-              <bitOffset>18</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>RXBUFE</name>
-              <description>Rx buffer empty</description>
-              <bitOffset>19</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>TXBUF</name>
-              <description>Tx data vaild</description>
-              <bitOffset>20</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>RXBUF</name>
-              <description>Rx data vaild</description>
-              <bitOffset>21</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>IOIF</name>
-              <description>SD I/O interrupt</description>
-              <bitOffset>22</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>INTCLR</name>
-          <displayName>INTCLR</displayName>
-          <description>SDIO interrupt clear register
-          (SDIO_INTCLR)</description>
-          <addressOffset>0x38</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>CMDFAIL</name>
-              <description>Command crc fail flag clear</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DTFAIL</name>
-              <description>Data crc fail flag clear</description>
-              <bitOffset>1</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>CMDTIMEOUT</name>
-              <description>Command timeout flag clear</description>
-              <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DTTIMEOUT</name>
-              <description>Data timeout flag clear</description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>TXERRU</name>
-              <description>Tx under run error flag clear</description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>RXERRU</name>
-              <description>Rx over run error flag clear</description>
-              <bitOffset>5</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>CMDRSPCMPL</name>
-              <description>Command response complete flag clear</description>
-              <bitOffset>6</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>CMDCMPL</name>
-              <description>Command sent flag clear</description>
-              <bitOffset>7</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DTCMPL</name>
-              <description>Data sent flag clear</description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>SBITERR</name>
-              <description>Start bit error flag clear</description>
-              <bitOffset>9</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DTBLKCMPL</name>
-              <description>Data block sent clear</description>
-              <bitOffset>10</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>IOIF</name>
-              <description>SD I/O interrupt flag clear</description>
-              <bitOffset>22</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>INTEN</name>
-          <displayName>INTEN</displayName>
-          <description>SDIO mask register (SDIO_MASK)</description>
-          <addressOffset>0x3C</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>CMDFAILIEN</name>
-              <description>Command crc fail interrupt enable</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DTFAILIEN</name>
-              <description>Data crc fail interrupt enable</description>
-              <bitOffset>1</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>CMDTIMEOUTIEN</name>
-              <description>Command timeout interrupt enable</description>
-              <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DTTIMEOUTIEN</name>
-              <description>Data timeout interrupt enable</description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>TXERRUIEN</name>
-              <description>Tx under run interrupt enable</description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>RXERRUIEN</name>
-              <description>Rx over run interrupt enable</description>
-              <bitOffset>5</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>CMDRSPCMPLIEN</name>
-              <description>Command response complete interrupt enable</description>
-              <bitOffset>6</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>CMDCMPLIEN</name>
-              <description>Command sent complete interrupt enable</description>
-              <bitOffset>7</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DTCMPLIEN</name>
-              <description>Data sent complete interrupt enable</description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>SBITERRIEN</name>
-              <description>Start bit error interrupt enable</description>
-              <bitOffset>9</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DTBLKCMPLIEN</name>
-              <description>Data block sent complete interrupt enable</description>
-              <bitOffset>10</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DOCMDIEN</name>
-              <description>Command acting interrupt enable</description>
-              <bitOffset>11</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DOTXIEN</name>
-              <description>Data transmit acting interrupt enable</description>
-              <bitOffset>12</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DORXIEN</name>
-              <description>Data receive acting interrupt enable</description>
-              <bitOffset>13</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>TXBUFHIEN</name>
-              <description>Tx buffer half empty interrupt enable</description>
-              <bitOffset>14</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>RXBUFHIEN</name>
-              <description>Rx buffer half empty interrupt enable</description>
-              <bitOffset>15</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>TXBUFFIEN</name>
-              <description>Tx buffer full interrupt enable</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>RXBUFFIEN</name>
-              <description>Rx buffer full interrupt enable</description>
-              <bitOffset>17</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>TXBUFEIEN</name>
-              <description>Tx buffer empty interrupt enable</description>
-              <bitOffset>18</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>RXBUFEIEN</name>
-              <description>Rx buffer empty interrupt enable</description>
-              <bitOffset>19</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>TXBUFIEN</name>
-              <description>Tx buffer data vaild interrupt enable</description>
-              <bitOffset>20</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>RXBUFIEN</name>
-              <description>Rx buffer data vaild interrupt enable</description>
-              <bitOffset>21</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>IOIFIEN</name>
-              <description>SD I/O interrupt enable</description>
-              <bitOffset>22</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>BUFCNT</name>
-          <displayName>BUFCNT</displayName>
-          <description>Bits 23:0 = BUFCOUNT: Remaining number of
-          words to be written to or read from the
-          FIFO</description>
-          <addressOffset>0x48</addressOffset>
-          <size>0x20</size>
-          <access>read-only</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>CNT</name>
-              <description>FIF0COUNT</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>24</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>BUF</name>
-          <displayName>BUF</displayName>
-          <description>bits 31:0 = Buffer Data: Receive and transmit
-          buffer data</description>
-          <addressOffset>0x80</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>DT</name>
-              <description>Buffer data</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-            </field>
-          </fields>
-        </register>
-      </registers>
-    </peripheral>
-    <peripheral derivedFrom="SDIO1">
-      <name>SDIO2</name>
-      <baseAddress>0x50061000</baseAddress>
       <interrupt>
-        <name>SDIO2</name>
-        <description>SDIO2 global interrupt</description>
-        <value>102</value>
+        <name>DMA2_Channel2</name>
+        <description>DMA2 Channel2 global interrupt</description>
+        <value>57</value>
+      </interrupt>
+      <interrupt>
+        <name>DMA2_Channel3</name>
+        <description>DMA2 Channel3 global interrupt</description>
+        <value>58</value>
+      </interrupt>
+      <interrupt>
+        <name>DMA2_Channel4</name>
+        <description>DMA2 Channel4 global interrupt</description>
+        <value>59</value>
+      </interrupt>
+      <interrupt>
+        <name>DMA2_Channel5</name>
+        <description>DMA2 Channel5 global interrupt</description>
+        <value>60</value>
+      </interrupt>
+      <interrupt>
+        <name>DMA2_Channel6</name>
+        <description>DMA2 Channel6 global interrupt</description>
+        <value>68</value>
+      </interrupt>
+      <interrupt>
+        <name>DMA2_Channel7</name>
+        <description>DMA2 Channel7 global interrupt</description>
+        <value>69</value>
       </interrupt>
     </peripheral>
     <peripheral>
@@ -9621,7 +8859,7 @@
             </field>
             <field>
               <name>CCFS</name>
-              <description>Channel control bit flash select</description>
+              <description>Channel control bit refresh select</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
@@ -12369,7 +11607,7 @@
             </field>
             <field>
               <name>CCFS</name>
-              <description>Channel control bit flash select</description>
+              <description>Channel control bit refresh select</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
@@ -12978,6 +12216,11 @@
     <peripheral derivedFrom="TMR9">
       <name>TMR12</name>
       <baseAddress>0x40001800</baseAddress>
+      <interrupt>
+        <name>TMR12</name>
+        <description>TMR12 global interrupt</description>
+        <value>43</value>
+      </interrupt>
     </peripheral>
     <peripheral>
       <name>TMR10</name>
@@ -13084,7 +12327,7 @@
             </field>
             <field>
               <name>CCFS</name>
-              <description>Channel control bit flash select</description>
+              <description>Channel control bit refresh select</description>
               <bitOffset>2</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
@@ -13528,11 +12771,545 @@
     <peripheral derivedFrom="TMR10">
       <name>TMR13</name>
       <baseAddress>0x40001C00</baseAddress>
+      <interrupt>
+        <name>TMR13</name>
+        <description>TMR13 global interrupt</description>
+        <value>44</value>
+      </interrupt>
     </peripheral>
-    <peripheral derivedFrom="TMR10">
+    <peripheral>
       <name>TMR14</name>
+      <description>General purpose timer</description>
+      <groupName>TIMER</groupName>
       <baseAddress>0x40002000</baseAddress>
-	  <registers>
+      <addressBlock>
+        <offset>0x0</offset>
+        <size>0x400</size>
+        <usage>registers</usage>
+      </addressBlock>
+      <interrupt>
+        <name>TMR14</name>
+        <description>TMR14 global interrupt</description>
+        <value>45</value>
+      </interrupt>
+      <registers>
+        <register>
+          <name>CTRL1</name>
+          <displayName>CTRL1</displayName>
+          <description>Control register 1</description>
+          <addressOffset>0x0</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x0000</resetValue>
+          <fields>
+            <field>
+              <name>CLKDIV</name>
+              <description>Clock divider</description>
+              <bitOffset>8</bitOffset>
+              <bitWidth>2</bitWidth>
+            </field>
+            <field>
+              <name>PRBEN</name>
+              <description>Period buffer enable</description>
+              <bitOffset>7</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+			<field>
+              <name>TWCMSEL</name>
+              <description>Two-way count mode selection</description>
+              <bitOffset>5</bitOffset>
+              <bitWidth>2</bitWidth>
+            </field>
+			<field>
+              <name>OWCDIR</name>
+              <description>One-way count direction</description>
+              <bitOffset>4</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>OCMEN</name>
+              <description>One cycle mode enable</description>
+              <bitOffset>3</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>OVFS</name>
+              <description>Overflow event source</description>
+              <bitOffset>2</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>OVFEN</name>
+              <description>Overflow event enable</description>
+              <bitOffset>1</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>TMREN</name>
+              <description>TMR enable</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+          </fields>
+        </register>
+		<register>
+          <name>CTRL2</name>
+          <displayName>CTRL2</displayName>
+          <description>Control register 2</description>
+          <addressOffset>0x4</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x0000</resetValue>
+          <fields>           
+            <field>
+              <name>C1CIOS</name>
+              <description>Channel 1 complementary idle output state</description>
+              <bitOffset>9</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>C1IOS</name>
+              <description>Channel 1 idle output state</description>
+              <bitOffset>8</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>DRS</name>
+              <description>DMA request source</description>
+              <bitOffset>3</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>CCFS</name>
+              <description>Channel control bit refresh select</description>
+              <bitOffset>2</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>CBCTRL</name>
+              <description>Channel buffer control</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>IDEN</name>
+          <displayName>IDEN</displayName>
+          <description>Interrupt/DMA enable register</description>
+          <addressOffset>0xC</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x0000</resetValue>
+          <fields>
+            <field>
+              <name>C1DEN</name>
+              <description>Channel 1 DMA request
+              enable</description>
+              <bitOffset>9</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>OVFDEN</name>
+              <description>Overflow DMA request enable</description>
+              <bitOffset>8</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>BRKIE</name>
+              <description>Brake interrupt enable</description>
+              <bitOffset>7</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+			<field>
+              <name>HALLIEN</name>
+              <description>HALL interrupt enable</description>
+              <bitOffset>5</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>C1IEN</name>
+              <description>Channel 1 interrupt enable</description>
+              <bitOffset>1</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>OVFIEN</name>
+              <description>Overflow interrupt enable</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>ISTS</name>
+          <displayName>ISTS</displayName>
+          <description>Interrupt status register</description>
+          <addressOffset>0x10</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x0000</resetValue>
+          <fields>
+            <field>
+              <name>C1RF</name>
+              <description>Channel 1 recapture flag</description>
+              <bitOffset>9</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+			<field>
+              <name>BRKIF</name>
+              <description>Brake interrupt flag</description>
+              <bitOffset>7</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+			<field>
+              <name>HALLIF</name>
+              <description>HALL interrupt flag</description>
+              <bitOffset>5</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>C1IF</name>
+              <description>Channel 1 interrupt flag</description>
+              <bitOffset>1</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>OVFIF</name>
+              <description>Overflow interrupt flag</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>SWEVT</name>
+          <displayName>SWEVT</displayName>
+          <description>Software event register</description>
+          <addressOffset>0x14</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x0000</resetValue>
+          <fields>
+            <field>
+              <name>BRKSWTR</name>
+              <description>Brake event triggered by software</description>
+              <bitOffset>7</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>HALLSWTR</name>
+              <description>HALL event triggered by software</description>
+              <bitOffset>5</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+			<field>
+              <name>C1SWTR</name>
+              <description>Channel 1 event triggered by software</description>
+              <bitOffset>1</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>OVFSWTR</name>
+              <description>Overflow event triggered by software</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>CM1_OUTPUT</name>
+          <displayName>CM1_OUTPUT</displayName>
+          <description>Channel output mode register</description>
+          <addressOffset>0x18</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>C1OCTRL</name>
+              <description>Channel 1 output control</description>
+              <bitOffset>4</bitOffset>
+              <bitWidth>3</bitWidth>
+            </field>
+            <field>
+              <name>C1OBEN</name>
+              <description>Channel 1 output buffer enable</description>
+              <bitOffset>3</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>C1OIEN</name>
+              <description>Channel 1 output immediately enable</description>
+              <bitOffset>2</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>C1C</name>
+              <description>Channel 1 configure</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>2</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>CM1_INPUT</name>
+          <displayName>CM1_INPUT</displayName>
+          <description>Channel input mode register 1</description>
+          <alternateRegister>CM1_OUTPUT</alternateRegister>
+          <addressOffset>0x18</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>C1DF</name>
+              <description>Channel 1 digital filter</description>
+              <bitOffset>4</bitOffset>
+              <bitWidth>4</bitWidth>
+            </field>
+            <field>
+              <name>C1IDIV</name>
+              <description>Channel 1 input divider</description>
+              <bitOffset>2</bitOffset>
+              <bitWidth>2</bitWidth>
+            </field>
+            <field>
+              <name>C1C</name>
+              <description>Channel 1 configure</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>2</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>CCTRL</name>
+          <displayName>CCTRL</displayName>
+          <description>Channel control
+          register</description>
+          <addressOffset>0x20</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x0000</resetValue>
+          <fields>
+            <field>
+              <name>C1CP</name>
+              <description>Channel 1 complementary polarity</description>
+              <bitOffset>3</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+			<field>
+              <name>C1CEN</name>
+              <description>Channel 1 complementary enable</description>
+              <bitOffset>2</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>C1P</name>
+              <description>Channel 1 Polarity</description>
+              <bitOffset>1</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>C1EN</name>
+              <description>Channel 1 enable</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>CVAL</name>
+          <displayName>CVAL</displayName>
+          <description>Counter value</description>
+          <addressOffset>0x24</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>CVAL</name>
+              <description>Counter value</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>16</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>DIV</name>
+          <displayName>DIV</displayName>
+          <description>Divider value</description>
+          <addressOffset>0x28</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x0000</resetValue>
+          <fields>
+            <field>
+              <name>DIV</name>
+              <description>Divider value</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>16</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>PR</name>
+          <displayName>PR</displayName>
+          <description>Period value</description>
+          <addressOffset>0x2C</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>PR</name>
+              <description>Period value</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>16</bitWidth>
+            </field>
+          </fields>
+        </register>
+		<register>
+          <name>RPR</name>
+          <displayName>RPR</displayName>
+          <description>Repetition of period value</description>
+          <addressOffset>0x30</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x0000</resetValue>
+          <fields>
+            <field>
+              <name>RPR</name>
+              <description>Repetition of period value</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>8</bitWidth>
+            </field>
+          </fields>
+        </register> 
+        <register>
+          <name>C1DT</name>
+          <displayName>C1DT</displayName>
+          <description>Channel 1 data register</description>
+          <addressOffset>0x34</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>C1DT</name>
+              <description>Channel 1 data register</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>16</bitWidth>
+            </field>
+          </fields>
+        </register>
+		<register>
+          <name>BRK</name>
+          <displayName>BRK</displayName>
+          <description>Brake register</description>
+          <addressOffset>0x44</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x0000</resetValue>
+          <fields>
+            <field>
+              <name>BKF</name>
+              <description>brake input filter</description>
+              <bitOffset>16</bitOffset>
+              <bitWidth>4</bitWidth>
+            </field>
+			<field>
+              <name>OEN</name>
+              <description>Output enable</description>
+              <bitOffset>15</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>AOEN</name>
+              <description>Automatic output enable</description>
+              <bitOffset>14</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>BRKV</name>
+              <description>Brake input validity</description>
+              <bitOffset>13</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>BRKEN</name>
+              <description>Brake enable</description>
+              <bitOffset>12</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>FCSOEN</name>
+              <description>Frozen channel status when
+              holistic output enable</description>
+              <bitOffset>11</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>FCSODIS</name>
+              <description>Frozen channel status when 
+              holistic output disable</description>
+              <bitOffset>10</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>WPC</name>
+              <description>Write protected configuration</description>
+              <bitOffset>8</bitOffset>
+              <bitWidth>2</bitWidth>
+            </field>
+            <field>
+              <name>DTC</name>
+              <description>Dead-time configuration</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>8</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>DMACTRL</name>
+          <displayName>DMACTRL</displayName>
+          <description>DMA control register</description>
+          <addressOffset>0x48</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x0000</resetValue>
+          <fields>
+            <field>
+              <name>DTB</name>
+              <description>DMA transfer bytes</description>
+              <bitOffset>8</bitOffset>
+              <bitWidth>5</bitWidth>
+            </field>
+            <field>
+              <name>ADDR</name>
+              <description>DMA transfer address offset</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>5</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>DMADT</name>
+          <displayName>DMADT</displayName>
+          <description>DMA data register</description>
+          <addressOffset>0x4C</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x0000</resetValue>
+          <fields>
+            <field>
+              <name>DMADT</name>
+              <description>DMA data register</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>16</bitWidth>
+            </field>
+          </fields>
+        </register>
 	    <register>
           <name>RMP</name>
           <displayName>RMP</displayName>
@@ -13750,6 +13527,11 @@
       <description>HICK Auto Clock Calibration</description>
       <groupName>ACC</groupName>
       <baseAddress>0x40017400</baseAddress>
+      <interrupt>
+        <name>ACC</name>
+        <description>ACC interrupt</description>
+        <value>103</value>
+      </interrupt>
       <addressBlock>
         <offset>0x0</offset>
         <size>0x400</size>
@@ -13834,7 +13616,7 @@
           <resetValue>0x2080</resetValue>
           <fields>
             <field>
-              <name>HICKTWK</name>
+              <name>HICKTRIM</name>
               <description>Internal high-speed auto clock trimming</description>
               <access>read-only</access>
               <bitOffset>8</bitOffset>
@@ -14934,8 +14716,8 @@
           </fields>
         </register>
         <register>
-          <name>I2SCLKP</name>
-          <displayName>I2SCLKP</displayName>
+          <name>I2SCLK</name>
+          <displayName>I2SCLK</displayName>
           <description>I2S clock register</description>
           <addressOffset>0x20</addressOffset>
           <size>0x20</size>
@@ -15013,6 +14795,48 @@
           <size>0x20</size>
           <resetValue>0x00C0</resetValue>
           <fields>
+            <field>
+              <name>RXON</name>
+              <description>Receiver enabled flag</description>
+              <bitOffset>22</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-only</access>
+            </field>
+            <field>
+              <name>TXON</name>
+              <description>Transmitter enabled flag</description>
+              <bitOffset>21</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-only</access>
+            </field>
+            <field>
+              <name>LPWUF</name>
+              <description>Low power wakeup flag</description>
+              <bitOffset>20</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-only</access>
+            </field>
+            <field>
+              <name>CMDF</name>
+              <description>Character match detect flag</description>
+              <bitOffset>17</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-only</access>
+            </field>
+            <field>
+              <name>OCCUPY</name>
+              <description>Receiver occupied flag</description>
+              <bitOffset>16</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-only</access>
+            </field>
+            <field>
+              <name>RTODF</name>
+              <description>Receiver time out detection flag</description>
+              <bitOffset>11</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-only</access>
+            </field>
             <field>
               <name>CTSCF</name>
               <description>CTS change flag</description>
@@ -15135,6 +14959,18 @@
               <bitWidth>1</bitWidth>
             </field>
             <field>
+              <name>RTODEN</name>
+              <description>Receiver time out detection enable</description>
+              <bitOffset>27</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>RETODIE</name>
+              <description>Receiver time out detection interrupt enable</description>
+              <bitOffset>26</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
               <name>TSDT</name>
               <description>transmit start delay time</description>
               <bitOffset>21</bitOffset>
@@ -15145,6 +14981,12 @@
               <description>transmit complete delay time</description>
               <bitOffset>16</bitOffset>
               <bitWidth>5</bitWidth>
+            </field>
+            <field>
+              <name>CMDIE</name>
+              <description>Character match detection interrupt enable</description>
+              <bitOffset>14</bitOffset>
+              <bitWidth>1</bitWidth>
             </field>
             <field>
               <name>UEN</name>
@@ -15242,10 +15084,34 @@
           <resetValue>0x0000</resetValue>
           <fields>
             <field>
-              <name>ID7_4</name>
+              <name>IDH</name>
               <description>bit 7-4 for usart identification</description>
               <bitOffset>28</bitOffset>
               <bitWidth>4</bitWidth>
+            </field>
+            <field>
+              <name>MTF</name>
+              <description>MSB transmit first</description>
+              <bitOffset>19</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>DTREV</name>
+              <description>DT register polarity reverse</description>
+              <bitOffset>18</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>TXREV</name>
+              <description>TX polarity reverse</description>
+              <bitOffset>17</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>RXREV</name>
+              <description>RX polarity reverse</description>
+              <bitOffset>16</bitOffset>
+              <bitWidth>1</bitWidth>
             </field>
             <field>
               <name>TRPSWAP</name>
@@ -15308,7 +15174,7 @@
               <bitWidth>1</bitWidth>
             </field>
             <field>
-              <name>ID3_0</name>
+              <name>IDL</name>
               <description>bit 3-0 for usart identification</description>
               <bitOffset>0</bitOffset>
               <bitWidth>4</bitWidth>
@@ -15325,6 +15191,12 @@
           <resetValue>0x0000</resetValue>
           <fields>
             <field>
+              <name>LPWUM</name>
+              <description>Low power wakeup method</description>
+              <bitOffset>16</bitOffset>
+              <bitWidth>2</bitWidth>
+            </field>
+            <field>
               <name>DEP</name>
               <description>DE polarity selection</description>
               <bitOffset>15</bitOffset>
@@ -15334,6 +15206,18 @@
               <name>RS485EN</name>
               <description>RS485 enable</description>
               <bitOffset>14</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>LPWUFIE</name>
+              <description>Low power wakeup flag interrupt enable</description>
+              <bitOffset>13</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>SMUSEN</name>
+              <description>Deepsleep mode usart enable</description>
+              <bitOffset>11</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
             <field>
@@ -15424,6 +15308,52 @@
               <description>IrDA/smartcard division value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>8</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>RTOV</name>
+          <displayName>RTOV</displayName>
+          <description>Receiver time out value register</description>
+          <addressOffset>0x1C</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x0000</resetValue>
+          <fields>
+            <field>
+              <name>RTOV</name>
+              <description>Receiver time out value</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>24</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>IFC</name>
+          <displayName>IFC</displayName>
+          <description>Interrupt flag clear register</description>
+          <addressOffset>0x20</addressOffset>
+          <size>0x20</size>
+          <access>write-only</access>
+          <resetValue>0x0000</resetValue>
+          <fields>
+            <field>
+              <name>LPWUFC</name>
+              <description>Low power wake up flag clear</description>
+              <bitOffset>20</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>CMDFC</name>
+              <description>Character match flag clear</description>
+              <bitOffset>17</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>RTODFC</name>
+              <description>Receiver time out detection flag clear</description>
+              <bitOffset>11</bitOffset>
+              <bitWidth>1</bitWidth>
             </field>
           </fields>
         </register>
@@ -15992,7 +15922,7 @@
           <addressOffset>0x24</addressOffset>
           <size>0x20</size>
           <access>read-write</access>
-          <resetValue>0x00000FFF</resetValue>
+          <resetValue>0x0000FFFF</resetValue>
           <fields>
             <field>
               <name>VMHB</name>
@@ -16487,59 +16417,6 @@
       </addressBlock>
       <registers>
         <register>
-          <name>CSTS</name>
-          <displayName>CSTS</displayName>
-          <description>Common status register</description>
-          <addressOffset>0x0</addressOffset>
-          <size>0x20</size>
-          <access>read-only</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>RDY1</name>
-              <description>ADC ready to conversion flag of ADC1</description>
-              <bitOffset>6</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>OCCO1</name>
-              <description>Ordinary channel conversion overflow flag of ADC1</description>
-              <bitOffset>5</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>OCCS1</name>
-              <description>Ordinary channel conversion start flag of ADC1</description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>PCCS1</name>
-              <description>Preempted channel conversion start flag of ADC1</description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>PCCE1</name>
-              <description>Preempted channels conversion end flag of ADC1</description>
-              <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>OCCE1</name>
-              <description>Ordinary channels conversion end flag of ADC1</description>
-              <bitOffset>1</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>VMOR1</name>
-              <description>Voltage monitoring out of range flag of ADC1</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
           <name>CCTRL</name>
           <displayName>CCTRL</displayName>
           <description>Common control register</description>
@@ -16552,12 +16429,6 @@
               <name>ITSRVEN</name>
               <description>Internal temperature sensor and VINTRV enable</description>
               <bitOffset>23</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>VBATEN</name>
-              <description>VBAT enable</description>
-              <bitOffset>22</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
             <field>
@@ -21106,6 +20977,7 @@
             </field>
           </fields>
         </register>
+    
         <register>
           <name>F7FB1</name>
           <displayName>F7FB1</displayName>
@@ -24585,42 +24457,42 @@
       </registers>
     </peripheral>
     <peripheral derivedFrom="USART1">
-      <name>UART4</name>
-      <description>Universal asynchronous receiver transmitter</description>
+      <name>USART4</name>
+      <description>Universal synchronous receiver transmitter</description>
       <baseAddress>0x40004C00</baseAddress>
       <interrupt>
-        <name>UART4</name>
-        <description>UART4 global interrupt</description>
+        <name>USART4</name>
+        <description>USART4 global interrupt</description>
         <value>52</value>
       </interrupt>
     </peripheral>
     <peripheral derivedFrom="USART1">
-      <name>UART5</name>
-      <description>Universal asynchronous receiver transmitter</description>
+      <name>USART5</name>
+      <description>Universal synchronous receiver transmitter</description>
       <baseAddress>0x40005000</baseAddress>
       <interrupt>
-        <name>UART5</name>
-        <description>UART5 global interrupt</description>
+        <name>USART5</name>
+        <description>USART5 global interrupt</description>
         <value>53</value>
       </interrupt>
     </peripheral>
     <peripheral derivedFrom="USART1">
-      <name>UART7</name>
-      <description>Universal asynchronous receiver transmitter</description>
+      <name>USART7</name>
+      <description>Universal synchronous receiver transmitter</description>
       <baseAddress>0x40007800</baseAddress>
       <interrupt>
-        <name>UART7</name>
-        <description>UART7 global interrupt</description>
+        <name>USART7</name>
+        <description>USART7 global interrupt</description>
         <value>82</value>
       </interrupt>
     </peripheral>
     <peripheral derivedFrom="USART1">
-      <name>UART8</name>
-      <description>Universal asynchronous receiver transmitter</description>
+      <name>USART8</name>
+      <description>Universal synchronous receiver transmitter</description>
       <baseAddress>0x40007C00</baseAddress>
       <interrupt>
-        <name>UART8</name>
-        <description>UART8 global interrupt</description>
+        <name>USART8</name>
+        <description>USART8 global interrupt</description>
         <value>83</value>
       </interrupt>
     </peripheral>
@@ -24665,7 +24537,7 @@
               <name>CDT</name>
               <description>Common Data</description>
               <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
+              <bitWidth>8</bitWidth>
             </field>
           </fields>
         </register>
@@ -24683,6 +24555,12 @@
               <description>Reset bit</description>
               <bitOffset>0</bitOffset>
               <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>POLY_SIZE</name>
+              <description>Polynomial size</description>
+              <bitOffset>3</bitOffset>
+              <bitWidth>2</bitWidth>
             </field>
             <field>
               <name>REVID</name>
@@ -24715,6 +24593,23 @@
             </field>
           </fields>
         </register>
+        <register>
+          <name>POLY</name>
+          <displayName>POLY</displayName>
+          <description>Polynomial coefficient register</description>
+          <addressOffset>0x14</addressOffset>
+          <size>0x20</size>
+          <access>read-write</access>
+          <resetValue>0x04C11DB7</resetValue>
+          <fields>
+            <field>
+              <name>POLY</name>
+              <description>polynomial coefficient</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>32</bitWidth>
+            </field>
+          </fields>
+        </register>
       </registers>
     </peripheral>
     <peripheral>
@@ -24739,19 +24634,47 @@
           <description>Performance selection register</description>
           <addressOffset>0x0</addressOffset>
           <size>0x20</size>
-          <resetValue>0x00000330</resetValue>
+          <resetValue>0x00000030</resetValue>
           <fields>
             <field>
-              <name>NZW_BST_STS</name>
-              <description>Flash non-zero wait area boost status</description>
-              <bitOffset>13</bitOffset>
+              <name>WTCYC</name>
+              <description>Wait cycle</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>3</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>PFT_EN</name>
+              <description>Prefetch enable</description>
+              <bitOffset>4</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>PFT_ENF</name>
+              <description>Prefetch enabled flag</description>
+              <bitOffset>5</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-only</access>
             </field>
             <field>
-              <name>NZW_BST</name>
-              <description>Flash non-zero wait area boost</description>
-              <bitOffset>12</bitOffset>
+              <name>PFT_EN2</name>
+              <description>Prefetch enable 2</description>
+              <bitOffset>6</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-write</access>
+            </field>
+            <field>
+              <name>PFT_ENF2</name>
+              <description>Prefetch enabled flag 2</description>
+              <bitOffset>7</bitOffset>
+              <bitWidth>1</bitWidth>
+              <access>read-only</access>
+            </field>
+            <field>
+              <name>PFT_LAT_DIS</name>
+              <description>Prefetch latency disable</description>
+              <bitOffset>8</bitOffset>
               <bitWidth>1</bitWidth>
               <access>read-write</access>
             </field>
@@ -24836,7 +24759,7 @@
           <addressOffset>0x10</addressOffset>
           <size>0x20</size>
           <access>read-write</access>
-          <resetValue>0x00000080</resetValue>
+          <resetValue>0x00020080</resetValue>
           <fields>
             <field>
               <name>FPRGM</name>
@@ -24854,12 +24777,6 @@
               <name>BANKERS</name>
               <description>Bank erase</description>
               <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>BLKERS</name>
-              <description>Block erase</description>
-              <bitOffset>3</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
             <field>
@@ -24963,20 +24880,20 @@
               <bitWidth>1</bitWidth>
             </field>
             <field>
-              <name>BTOPT</name>
-              <description>boot option</description>
-              <bitOffset>5</bitOffset>
+              <name>nBOOT1</name>
+              <description>boot1</description>
+              <bitOffset>6</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
             <field>
-              <name>nWDT_DEPSLP</name>
-              <description>WDT deep sleep</description>
+              <name>nDEPSLP_WDT</name>
+              <description>Deepsleep wdt stop count</description>
               <bitOffset>7</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
             <field>
-              <name>nWDT_STDBY</name>
-              <description>WDT standby</description>
+              <name>nSTDBY_WDT</name>
+              <description>Standby wdt stop count</description>
               <bitOffset>8</bitOffset>
               <bitWidth>1</bitWidth>
             </field>
@@ -24992,12 +24909,18 @@
               <bitOffset>18</bitOffset>
               <bitWidth>8</bitWidth>
             </field>
+            <field>
+              <name>FAP_HL</name>
+              <description>FAP high level</description>
+              <bitOffset>26</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
           </fields>
         </register>
         <register>
-          <name>EPPS0</name>
-          <displayName>EPPS0</displayName>
-          <description>Erase/program protection status register 0</description>
+          <name>EPPS</name>
+          <displayName>EPPS</displayName>
+          <description>Erase/program protection status register</description>
           <addressOffset>0x20</addressOffset>
           <size>0x20</size>
           <access>read-only</access>
@@ -25012,257 +24935,72 @@
           </fields>
         </register>
         <register>
-          <name>EPPS1</name>
-          <displayName>EPPS1</displayName>
-          <description>Erase/program protection status register 1</description>
-          <addressOffset>0x2C</addressOffset>
-          <size>0x20</size>
-          <access>read-only</access>
-          <resetValue>0xFFFFFFFF</resetValue>
-          <fields>
-            <field>
-              <name>EPPS</name>
-              <description>Erase/program protection status</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>UNLOCK2</name>
-          <displayName>UNLOCK2</displayName>
-          <description>Unlock 2 register</description>
-          <addressOffset>0x44</addressOffset>
-          <size>0x20</size>
-          <access>write-only</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>UKVAL</name>
-              <description>Unlock key value</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>STS2</name>
-          <displayName>STS2</displayName>
-          <description>Status 2 register</description>
-          <addressOffset>0x4C</addressOffset>
-          <size>0x20</size>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>OBF</name>
-              <description>Operate busy flag</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-only</access>
-            </field>
-            <field>
-              <name>PRGMERR</name>
-              <description>program error</description>
-              <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>EPPERR</name>
-              <description>Erase/program protection error</description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>ODF</name>
-              <description>Operate done flag</description>
-              <bitOffset>5</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>CTRL2</name>
-          <displayName>CTRL2</displayName>
-          <description>Control 2 register</description>
-          <addressOffset>0x50</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000080</resetValue>
-          <fields>
-            <field>
-              <name>FPRGM</name>
-              <description>Flash program</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>SECERS</name>
-              <description>Sector erase</description>
-              <bitOffset>1</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>BANKERS</name>
-              <description>Bank erase</description>
-              <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>BLKERS</name>
-              <description>Block erase</description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>ERSTR</name>
-              <description>Erasing start</description>
-              <bitOffset>6</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>OPLK</name>
-              <description>Operation lock</description>
-              <bitOffset>7</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>ERRIE</name>
-              <description>Error interrupt enable</description>
-              <bitOffset>10</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>ODFIE</name>
-              <description>Operation done flag interrupt enable</description>
-              <bitOffset>12</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>ADDR2</name>
-          <displayName>ADDR2</displayName>
-          <description>Address 2 register</description>
-          <addressOffset>0x54</addressOffset>
-          <size>0x20</size>
-          <access>write-only</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>FA</name>
-              <description>Flash Address</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>CONTR</name>
-          <displayName>CONTR</displayName>
-          <description>Flash continue read register</description>
-          <addressOffset>0x58</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000080</resetValue>
-          <fields>
-            <field>
-              <name>FCONTR_EN</name>
-              <description>Flash continue read enable</description>
-              <bitOffset>31</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>DIVR</name>
-          <displayName>DIVR</displayName>
-          <description>Flash divider register</description>
-          <addressOffset>0x60</addressOffset>
-          <size>0x20</size>
-          <resetValue>0x00000022</resetValue>
-          <fields>
-            <field>
-              <name>FDIV</name>
-              <description>Flash divider</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>2</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>FDIV_STS</name>
-              <description>Flash divider status</description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>2</bitWidth>
-              <access>read-only</access>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>SLIB_STS2</name>
-          <displayName>SLIB_STS2</displayName>
-          <description>sLib status 2 register</description>
-          <addressOffset>0xC8</addressOffset>
-          <size>0x20</size>
-          <resetValue>0x0000FFFF</resetValue>
-          <fields>
-            <field>
-              <name>SLIB_INST_SS</name>
-              <description>sLib instruction start sector</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>16</bitWidth>
-              <access>read-only</access>
-            </field>
-          </fields>
-        </register>  
-        <register>
           <name>SLIB_STS0</name>
           <displayName>SLIB_STS0</displayName>
           <description>sLib status 0 register</description>
-          <addressOffset>0xCC</addressOffset>
+          <addressOffset>0x74</addressOffset>
           <size>0x20</size>
           <resetValue>0x00000000</resetValue>
           <fields>
+            <field>
+              <name>BTM_AP_ENF</name>
+              <description>Boot memory store application code enabled flag</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
+            <field>
+              <name>EM_SLIB_ENF</name>
+              <description>Extension memory sLib  enabled flag</description>
+              <bitOffset>2</bitOffset>
+              <bitWidth>1</bitWidth>
+            </field>
             <field>
               <name>SLIB_ENF</name>
               <description>sLib enabled flag</description>
               <bitOffset>3</bitOffset>
               <bitWidth>1</bitWidth>
-              <access>read-only</access>
+            </field>
+            <field>
+              <name>EM_SLIB_INST_SS</name>
+              <description>Extension memory sLib instruction start sector</description>
+              <bitOffset>16</bitOffset>
+              <bitWidth>8</bitWidth>
             </field>
           </fields>
-        </register>  
+        </register>
         <register>
           <name>SLIB_STS1</name>
           <displayName>SLIB_STS1</displayName>
           <description>sLib status 1 register</description>
-          <addressOffset>0xD0</addressOffset>
+          <addressOffset>0x78</addressOffset>
           <size>0x20</size>
-          <resetValue>0xFFFFFFFF</resetValue>
+          <resetValue>0x00000000</resetValue>
           <fields>
             <field>
               <name>SLIB_SS</name>
               <description>sLib start sector</description>
               <bitOffset>0</bitOffset>
-              <bitWidth>16</bitWidth>
-              <access>read-only</access>
+              <bitWidth>11</bitWidth>
+            </field>
+            <field>
+              <name>SLIB_INST_SS</name>
+              <description>sLib instruction start sector</description>
+              <bitOffset>11</bitOffset>
+              <bitWidth>11</bitWidth>
             </field>
             <field>
               <name>SLIB_ES</name>
               <description>sLib end sector</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>16</bitWidth>
-              <access>read-only</access>
+              <bitOffset>22</bitOffset>
+              <bitWidth>10</bitWidth>
             </field>
           </fields>
-        </register>  
+        </register>
         <register>
           <name>SLIB_PWD_CLR</name>
           <displayName>SLIB_PWD_CLR</displayName>
           <description>SLIB password clear register</description>
-          <addressOffset>0xD4</addressOffset>
+          <addressOffset>0x7C</addressOffset>
           <size>0x20</size>
           <resetValue>0x00000000</resetValue>
           <access>write-only</access>
@@ -25279,7 +25017,7 @@
           <name>SLIB_MISC_STS</name>
           <displayName>SLIB_MISC_STS</displayName>
           <description>sLib misc status register</description>
-          <addressOffset>0xD8</addressOffset>
+          <addressOffset>0x80</addressOffset>
           <size>0x20</size>
           <resetValue>0x01000000</resetValue>
           <fields>
@@ -25304,90 +25042,20 @@
               <bitWidth>1</bitWidth>
               <access>read-only</access>
             </field>
-            <field>
-              <name>SLIB_RCNT</name>
-              <description>sLib remaining count</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>9</bitWidth>
-              <access>read-only</access>
-            </field>
           </fields>
-        </register>  
+        </register>
         <register>
-          <name>SLIB_SET_PWD</name>
-          <displayName>SLIB_SET_PWD</displayName>
-          <description>sLib password setting register</description>
-          <addressOffset>0xDC</addressOffset>
+          <name>CRC_ADDR</name>
+          <displayName>CRC_ADDR</displayName>
+          <description>Flash CRC data start address register</description>
+          <addressOffset>0x84</addressOffset>
           <size>0x20</size>
-          <resetValue>0x00000000</resetValue>
           <access>write-only</access>
+          <resetValue>0x00000000</resetValue>
           <fields>
             <field>
-              <name>SLIB_PSET_VAL</name>
-              <description>sLib password setting val</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-            </field>
-          </fields>
-        </register>  
-        <register>
-          <name>SLIB_SET_RANGE0</name>
-          <displayName>SLIB_SET_RANGE0</displayName>
-          <description>Configure sLib range register 0</description>
-          <addressOffset>0xE0</addressOffset>
-          <size>0x20</size>
-          <resetValue>0x00000000</resetValue>
-          <access>write-only</access>
-          <fields>
-            <field>
-              <name>SLIB_SS_SET</name>
-              <description>sLib start sector setting</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>16</bitWidth>
-            </field>
-            <field>
-              <name>SLIB_ES_SET</name>
-              <description>sLib end sector setting</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>16</bitWidth>
-            </field>
-          </fields>
-        </register>  
-        <register>
-          <name>SLIB_SET_RANGE1</name>
-          <displayName>SLIB_SET_RANGE1</displayName>
-          <description>Configure sLib range register 1</description>
-          <addressOffset>0xE4</addressOffset>
-          <size>0x20</size>
-          <resetValue>0x00000000</resetValue>
-          <access>write-only</access>
-          <fields>
-            <field>
-              <name>SLIB_ISS_SET</name>
-              <description>sLib instruction start sector setting</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>16</bitWidth>
-            </field>
-            <field>
-              <name>SET_SLIB_STRT</name>
-              <description>sLib start setting</description>
-              <bitOffset>31</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>  
-        <register>
-          <name>SLIB_UNLOCK</name>
-          <displayName>SLIB_UNLOCK</displayName>
-          <description>sLib unlock register</description>
-          <addressOffset>0xF0</addressOffset>
-          <size>0x20</size>
-          <resetValue>0x00000000</resetValue>
-          <access>write-only</access>
-          <fields>
-            <field>
-              <name>SLIB_UKVAL</name>
-              <description>sLib unlock key value</description>
+              <name>CRC_ADDR</name>
+              <description>CRC address</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
             </field>
@@ -25396,44 +25064,142 @@
         <register>
           <name>CRC_CTRL</name>
           <displayName>CRC_CTRL</displayName>
-          <description>CRC controler register</description>
-          <addressOffset>0xF4</addressOffset>
+          <description>Flash CRC controll register</description>
+          <addressOffset>0x88</addressOffset>
           <size>0x20</size>
           <resetValue>0x00000000</resetValue>
-          <access>write-only</access>
           <fields>
-            <field>
-              <name>CRC_SS</name>
-              <description>CRC start sector</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>12</bitWidth>
-            </field>
             <field>
               <name>CRC_SN</name>
               <description>CRC sector numbler</description>
-              <bitOffset>12</bitOffset>
-              <bitWidth>12</bitWidth>
+              <bitOffset>0</bitOffset>
+              <bitWidth>16</bitWidth>
+              <access>read-write</access>
             </field>
             <field>
               <name>CRC_STRT</name>
               <description>CRC start</description>
-              <bitOffset>31</bitOffset>
+              <bitOffset>16</bitOffset>
               <bitWidth>1</bitWidth>
+              <access>write-only</access>
             </field>
           </fields>
         </register>
         <register>
           <name>CRC_CHKR</name>
           <displayName>CRC_CHKR</displayName>
-          <description>CRC check result register</description>
-          <addressOffset>0xF8</addressOffset>
+          <description>FLASH CRC check result register</description>
+          <addressOffset>0x8C</addressOffset>
           <size>0x20</size>
-          <resetValue>0x00000000</resetValue>
           <access>read-only</access>
+          <resetValue>0x00000000</resetValue>
           <fields>
             <field>
-              <name>CRC_CHKR</name>
-              <description>CRC check result</description>
+              <name>FCRC_OUT</name>
+              <description>CRC32 verification result of flash user code or SLIB code</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>32</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>SLIB_SET_PWD</name>
+          <displayName>SLIB_SET_PWD</displayName>
+          <description>sLib password setting register</description>
+          <addressOffset>0x160</addressOffset>
+          <size>0x20</size>
+          <access>write-only</access>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>SLIB_PSET_VAL</name>
+              <description>sLib password setting val</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>32</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>SLIB_SET_RANGE</name>
+          <displayName>SLIB_SET_RANGE</displayName>
+          <description>Configure sLib range register</description>
+          <addressOffset>0x164</addressOffset>
+          <size>0x20</size>
+          <access>write-only</access>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>SLIB_SS_SET</name>
+              <description>sLib start sector setting</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>11</bitWidth>
+            </field>
+            <field>
+              <name>SLIB_ISS_SET</name>
+              <description>sLib instruction start sector setting</description>
+              <bitOffset>11</bitOffset>
+              <bitWidth>11</bitWidth>
+            </field>
+            <field>
+              <name>SLIB_ES_SET</name>
+              <description>sLib end sector setting</description>
+              <bitOffset>22</bitOffset>
+              <bitWidth>10</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>EM_SLIB_SET</name>
+          <displayName>EM_SLIB_SET</displayName>
+          <description>Extension momery slib set register</description>
+          <addressOffset>0x168</addressOffset>
+          <size>0x20</size>
+          <access>write-only</access>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>EM_SLIB_SET</name>
+              <description>Extension memory sLib setting</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>16</bitWidth>
+            </field>
+            <field>
+              <name>EM_SLIB_ISS_SET</name>
+              <description>Extension memory sLib instruction start sector setting</description>
+              <bitOffset>16</bitOffset>
+              <bitWidth>8</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>BTM_MODE_SET</name>
+          <displayName>BTM_MODE_SET</displayName>
+          <description>Boot memory mode setting register</description>
+          <addressOffset>0x16C</addressOffset>
+          <size>0x20</size>
+          <access>write-only</access>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>BTM_MODE_SET</name>
+              <description>Boot memory mode setting</description>
+              <bitOffset>0</bitOffset>
+              <bitWidth>8</bitWidth>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>SLIB_UNLOCK</name>
+          <displayName>SLIB_UNLOCK</displayName>
+          <description>sLib unlock register</description>
+          <addressOffset>0x170</addressOffset>
+          <size>0x20</size>
+          <access>write-only</access>
+          <resetValue>0x00000000</resetValue>
+          <fields>
+            <field>
+              <name>SLIB_UKVAL</name>
+              <description>sLib unlock key value</description>
               <bitOffset>0</bitOffset>
               <bitWidth>32</bitWidth>
             </field>
@@ -26192,682 +25958,6 @@
       </registers>
     </peripheral>
     <peripheral>
-      <name>DVP</name>
-      <description>Digital video parallel interface</description>
-      <groupName>DVP</groupName>
-      <baseAddress>0x50050000</baseAddress>
-      <addressBlock>
-        <offset>0x0</offset>
-        <size>0x400</size>
-        <usage>registers</usage>
-      </addressBlock>
-      <interrupt>
-        <name>DVP</name>
-        <description>DVP global interrupt</description>
-        <value>78</value>
-      </interrupt>
-      <registers>
-        <register>
-          <name>CTRL</name>
-          <displayName>CTRL</displayName>
-          <description>Control register</description>
-          <addressOffset>0x0</addressOffset>
-          <size>0x20</size>
-          <resetValue>0x0000</resetValue>
-          <fields>
-            <field>
-              <name>LCDS</name>
-              <description>Line capture/drop selection</description>
-              <bitOffset>20</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>LCDC</name>
-              <description>Line capture/drop control
-        </description>
-              <bitOffset>19</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>PCDS</name>
-              <description>Pixel capture/drop selection
-        </description>
-              <bitOffset>18</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>PCDC</name>
-              <description>Basic pixel capture/drop control
-        </description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>2</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>ENA</name>
-              <description>DVP enable</description>
-              <bitOffset>14</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>PDL</name>
-              <description>Pixel data length</description>
-              <bitOffset>10</bitOffset>
-              <bitWidth>2</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>BFRC</name>
-              <description>Basic frame rate control</description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>2</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>VSP</name>
-              <description>Vertical synchronization
-              polarity</description>
-              <bitOffset>7</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>HSP</name>
-              <description>Horizontal synchronization polarity
-        </description>
-              <bitOffset>6</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>CKP</name>
-              <description>Pixel clock polarity</description>
-              <bitOffset>5</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>SM</name>
-              <description>synchronization mode</description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>JPEG</name>
-              <description>JPEG format</description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>CRP</name>
-              <description>Cropping function enable</description>
-              <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>CFM</name>
-              <description>Capture fire mode</description>
-              <bitOffset>1</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-            <field>
-              <name>CAP</name>
-              <description>Capture function enable</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-              <access>read-write</access>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>STS</name>
-          <displayName>STS</displayName>
-          <description>status register</description>
-          <addressOffset>0x4</addressOffset>
-          <size>0x20</size>
-          <access>read-only</access>
-          <resetValue>0x0000</resetValue>
-          <fields>
-            <field>
-              <name>OFNE</name>
-              <description>Output FIFO Non-empty</description>
-              <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>VSYN</name>
-              <description>Vertical synchronization status</description>
-              <bitOffset>1</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>HSYN</name>
-              <description>Horizontal synchronization status</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>ESTS</name>
-          <displayName>ESTS</displayName>
-          <description>Event status register</description>
-          <addressOffset>0x8</addressOffset>
-          <size>0x20</size>
-          <access>read-only</access>
-          <resetValue>0x0000</resetValue>
-          <fields>
-            <field>
-              <name>HSES</name>
-              <description>Horizontal synchronization event status</description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>VSES</name>
-              <description>Vertical synchronization event status</description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>ESEES</name>
-              <description>Embedded synchronization error event status
-        </description>
-              <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>OVRES</name>
-              <description>Data FIFO overrun event status
-        </description>
-              <bitOffset>1</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>CFDES</name>
-              <description>Capture frame done event status
-        </description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>IENA</name>
-          <displayName>IENA</displayName>
-          <description>interrupt enable register</description>
-          <addressOffset>0xC</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x0000</resetValue>
-          <fields>
-            <field>
-              <name>HSIE</name>
-              <description>Horizontal synchronization interrupt enable
-              </description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>VSIE</name>
-              <description>Vertical synchronization interrupt enablee
-              </description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>ESEIE</name>
-              <description>Embedded synchronization error interrupt 
-              enable</description>
-              <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>OVRIE</name>
-              <description>Data FIFO overrun interrupt enable
-              </description>
-              <bitOffset>1</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>CFDIE</name>
-              <description>Capture frame done interrupt enable
-              </description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>ISTS</name>
-          <displayName>ISTS</displayName>
-          <description>Interrupt status register</description>
-          <addressOffset>0x10</addressOffset>
-          <size>0x20</size>
-          <access>read-only</access>
-          <resetValue>0x0000</resetValue>
-          <fields>
-            <field>
-              <name>HSIS</name>
-              <description>Horizontal synchronization interrupt 
-              status</description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>VSIS</name>
-              <description>Vertical synchronization interrupt 
-              status</description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>ESEIS</name>
-              <description>Embedded synchronization error 
-              interrupt status</description>
-              <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>OVRIS</name>
-              <description>Data FIFO overrun interrupt 
-              status</description>
-              <bitOffset>1</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>CFDIS</name>
-              <description>Capture frame done interrupt 
-              status</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>ICLR</name>
-          <displayName>ICLR</displayName>
-          <description>Interrupt clear register</description>
-          <addressOffset>0x14</addressOffset>
-          <size>0x20</size>
-          <access>write-only</access>
-          <resetValue>0x0000</resetValue>
-          <fields>
-            <field>
-              <name>HSIC</name>
-              <description>Horizontal synchronization 
-              interrupt clear</description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>VSIC</name>
-              <description>Vertical synchronization 
-              interrupt clear</description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>ESEIC</name>
-              <description>Embedded synchronization 
-              error interrupt clear</description>
-              <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>OVRIC</name>
-              <description>Data FIFO overrun 
-              interrupt clear</description>
-              <bitOffset>1</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>CFDIC</name>
-              <description>Capture frame done 
-              interrupt clear</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>SCR</name>
-          <displayName>SCR</displayName>
-          <description>Synchronization code
-          register</description>
-          <addressOffset>0x18</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x0000</resetValue>
-          <fields>
-            <field>
-              <name>FMEC</name>
-              <description>Frame end code</description>
-              <bitOffset>24</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-            <field>
-              <name>LNEC</name>
-              <description>Line end code</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-            <field>
-              <name>LNSC</name>
-              <description>Line start code</description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-            <field>
-              <name>FMSC</name>
-              <description>Frame start code</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>SUR</name>
-          <displayName>SUR</displayName>
-          <description>Synchronization unmask
-          register</description>
-          <addressOffset>0x1C</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x0000</resetValue>
-          <fields>
-            <field>
-              <name>FMEU</name>
-              <description>Frame end unmask</description>
-              <bitOffset>24</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-            <field>
-              <name>LNEU</name>
-              <description>Line end unmask</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-            <field>
-              <name>LNSU</name>
-              <description>Line start unmask
-        </description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-            <field>
-              <name>FMSU</name>
-              <description>Frame start unmask
-        </description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>CWST</name>
-          <displayName>CWST</displayName>
-          <description>Crop window start</description>
-          <addressOffset>0x20</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x0000</resetValue>
-          <fields>
-            <field>
-              <name>CVSTR</name>
-              <description>Cropping window vertical start line
-        </description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>13</bitWidth>
-            </field>
-            <field>
-              <name>CHSTR</name>
-              <description>Cropping window horizontal start pixel
-        </description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>14</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>CWSZ</name>
-          <displayName>CWSZ</displayName>
-          <description>Crop window size</description>
-          <addressOffset>0x24</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x0000</resetValue>
-          <fields>
-            <field>
-              <name>CVNUM</name>
-              <description>Cropping window vertical line number
-        </description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>14</bitWidth>
-            </field>
-            <field>
-              <name>CHNUM</name>
-              <description>Cropping window horizontal pixel number
-        </description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>14</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>DT</name>
-          <displayName>DT</displayName>
-          <description>Data register</description>
-          <addressOffset>0x28</addressOffset>
-          <size>0x20</size>
-          <access>read-only</access>
-          <resetValue>0x0000</resetValue>
-          <fields>
-            <field>
-              <name>DT</name>
-              <description>Data Port</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>ACTRL</name>
-          <displayName>ACTRL</displayName>
-          <description>Advanced Control register
-          </description>
-          <addressOffset>0x40</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x0000</resetValue>
-          <fields>
-            <field>
-              <name>VSEID</name>
-              <description>Vertical synchonization event and interrupt
-              definition </description>
-              <bitOffset>17</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>HSEID</name>
-              <description>Horizontal synchonization event and interrupt
-              definition</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>DMABT</name>
-              <description>DMA burst transfer configuration
-              </description>
-              <bitOffset>12</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>IDUS</name>
-              <description>Input data un-used setting
-              </description>
-              <bitOffset>10</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>IDUN</name>
-              <description>Input data un-used number
-              </description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>2</bitWidth>
-            </field>
-            <field>
-              <name>EFDM</name>
-              <description>Enhanced function data format management
-              </description>
-              <bitOffset>6</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>EFDF</name>
-              <description>Enhanced function data format
-              </description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>2</bitWidth>
-            </field>
-            <field>
-              <name>PCDES</name>
-              <description>Basic pixel capture/drop extended
-              selection</description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>MIBE</name>
-              <description>Monochrome image binarization 
-              enable</description>
-              <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>EFRCE</name>
-              <description>Enhanced frame rate control 
-              enable</description>
-              <bitOffset>1</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>EISRE</name>
-              <description>Enhanced image scaling resize 
-              enable</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>HSCF</name>
-          <displayName>HSCF</displayName>
-          <description>Horizontal scaling control flow
-          </description>
-          <addressOffset>0x48</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x0000</resetValue>
-          <fields>
-            <field>
-              <name>HSRTF</name>
-              <description>Horizontal scaling resize target factor
-              </description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>13</bitWidth>
-            </field>
-            <field>
-              <name>HSRSF</name>
-              <description>Horizontal scaling resize source factor
-              </description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>13</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>VSCF</name>
-          <displayName>VSCF</displayName>
-          <description>Vertical scaling control flow
-          </description>
-          <addressOffset>0x4C</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x0000</resetValue>
-          <fields>
-            <field>
-              <name>VSRTF</name>
-              <description>Vertical scaling resize target factor
-              </description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>13</bitWidth>
-            </field>
-            <field>
-              <name>VSRSF</name>
-              <description>Vertical scaling resize source factor
-              </description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>13</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>FRF</name>
-          <displayName>FRF</displayName>
-          <description>Frame rate flow
-          </description>
-          <addressOffset>0x50</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x0000</resetValue>
-          <fields>
-            <field>
-              <name>EFRCTF</name>
-              <description>Enhanced frame rate control target factor
-              </description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>5</bitWidth>
-            </field>
-            <field>
-              <name>EFRCSF</name>
-              <description>Enhanced frame rate contorl source factor
-              </description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>5</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>BTH</name>
-          <displayName>BTH</displayName>
-          <description>Binarization threshold
-          </description>
-          <addressOffset>0x54</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x0000</resetValue>
-          <fields>
-            <field>
-              <name>MIBTHD</name>
-              <description>Monochrome image binarization threshold
-              </description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-          </fields>
-        </register>
-      </registers>
-    </peripheral>
-  <peripheral>
       <name>USB_OTGFS_GLOBAL</name>
       <description>USB on-the-go full speed</description>
       <groupName>USB_OTGFS</groupName>
@@ -27875,7 +26965,7 @@
         </register>
       </registers>
     </peripheral>
-  <peripheral>
+    <peripheral>
       <name>USB_OTGFS_HOST</name>
       <description>USB on the go full speed</description>
       <groupName>USB_OTGFS</groupName>
@@ -35553,498 +34643,199 @@
       </registers>
     </peripheral>
     <peripheral>
-      <name>QSPI1</name>
-      <description>Quad SPI Controller</description>
-      <groupName>QSPI</groupName>
-      <baseAddress>0xA0001000</baseAddress>
+      <name>FPU</name>
+      <description>Floting point unit</description>
+      <groupName>FPU</groupName>
+      <baseAddress>0xE000EF34</baseAddress>
       <addressBlock>
-        <offset>0x0</offset>
-        <size>0x400</size>
-        <usage>registers</usage>
+         <offset>0x0</offset>
+         <size>0xD</size>
+         <usage>registers</usage>
       </addressBlock>
       <interrupt>
-        <name>QSPI1</name>
-        <description>QSPI1 global interrupt</description>
-        <value>92</value>
+         <name>FPU</name>
+         <description>Floating point unit interrupt</description>
+         <value>81</value>
       </interrupt>
       <registers>
-        <register>
-          <name>CMD_W0</name>
-          <displayName>CMD_W0</displayName>
-          <description>Command word 0</description>
-          <addressOffset>0x0</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>SPIADR</name>
-              <description>SPI flash address</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>CMD_W1</name>
-          <displayName>CMD_W1</displayName>
-          <description>Command word 1</description>
-          <addressOffset>0x4</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x01000003</resetValue>
-          <fields>
-            <field>
-              <name>ADRLEN</name>
-              <description>SPI address length</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>3</bitWidth>
-            </field>
-            <field>
-              <name>DUM2</name>
-              <description>Second dummy state cycle</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-            <field>
-              <name>INSLEN</name>
-              <description>Instruction code length</description>
-              <bitOffset>24</bitOffset>
-              <bitWidth>2</bitWidth>
-            </field>
-            <field>
-              <name>PEMEN</name>
-              <description>Perfrmance enhance mode enable</description>
-              <bitOffset>28</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>CMD_W2</name>
-          <displayName>CMD_W2</displayName>
-          <description>Command word 2</description>
-          <addressOffset>0x8</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x01000003</resetValue>
-          <fields>
-            <field>
-              <name>DCNT</name>
-              <description>Read write data counter</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>CMD_W3</name>
-          <displayName>CMD_W3</displayName>
-          <description>Command word 3</description>
-          <addressOffset>0xC</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>WEN</name>
-              <description>Write data enable</description>
-              <bitOffset>1</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>RSTSEN</name>
-              <description>Read spi status enable</description>
-              <bitOffset>2</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>RSTSC</name>
-              <description>Read spi status configure</description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>OPMODE</name>
-              <description>SPI operate mode</description>
-              <bitOffset>5</bitOffset>
-              <bitWidth>3</bitWidth>
-            </field>
-            <field>
-              <name>PEMOPC</name>
-              <description>Performance enhance mode operate code</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-            <field>
-              <name>INSC</name>
-              <description>Instruction code</description>
-              <bitOffset>24</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>CTRL</name>
-          <displayName>CTRL</displayName>
-          <description>Control register</description>
-          <addressOffset>0x10</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>CLKDIV</name>
-              <description>SPI clock divider</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>3</bitWidth>
-            </field>
-            <field>
-              <name>SCKMODE</name>
-              <description>Sckout mode</description>
-              <bitOffset>4</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>XIPIDLE</name>
-              <description>XIP port idle status</description>
-              <bitOffset>7</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>ABORT</name>
-              <description>Abort instruction</description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>BUSY</name>
-              <description>Busy bit of spi status</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>3</bitWidth>
-            </field>
-            <field>
-              <name>XIPRCMDF</name>
-              <description>XIP read command flush</description>
-              <bitOffset>19</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>XIPSEL</name>
-              <description>XIP port selection</description>
-              <bitOffset>20</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>KEYEN</name>
-              <description>encryption key enable</description>
-              <bitOffset>21</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>ACTR</name>
-          <displayName>ACTR</displayName>
-          <description>AC timing control register</description>
-          <addressOffset>0x14</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x0000000F</resetValue>
-          <fields>
-            <field>
-              <name>CSDLY</name>
-              <description>CS delay</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>4</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>FIFOSTS</name>
-          <displayName>FIFOSTS</displayName>
-          <description>FIFO Status register</description>
-          <addressOffset>0x18</addressOffset>
-          <size>0x20</size>
-          <access>read-only</access>
-          <resetValue>0x00000001</resetValue>
-          <fields>
-            <field>
-              <name>TXFIFORDY</name>
-              <description>TxFIFO ready status</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>RXFIFORDY</name>
-              <description>RxFIFO ready status</description>
-              <bitOffset>1</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>CTRL2</name>
-          <displayName>CTRL2</displayName>
-          <description>control register 2</description>
-          <addressOffset>0x20</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000001</resetValue>
-          <fields>
-            <field>
-              <name>DMAEN</name>
-              <description>DMA handshake enable</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>CMDIE</name>
-              <description>Command complete interrupt enable</description>
-              <bitOffset>1</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>TXFIFOTHOD</name>
-              <description>TxFIFO thod</description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>2</bitWidth>
-            </field>
-            <field>
-              <name>RXFIFOTHOD</name>
-              <description>RxFIFO thod</description>
-              <bitOffset>12</bitOffset>
-              <bitWidth>2</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>CMDSTS</name>
-          <displayName>CMDSTS</displayName>
-          <description>CMD status register</description>
-          <addressOffset>0x24</addressOffset>
-          <size>0x20</size>
-          <access>read-only</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>CMDSTS</name>
-              <description>Command complete status</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>RSTS</name>
-          <displayName>RSTS</displayName>
-          <description>SPI read status register</description>
-          <addressOffset>0x28</addressOffset>
-          <size>0x20</size>
-          <access>read-only</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>SPISTS</name>
-              <description>SPI read status</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>FSIZE</name>
-          <displayName>FSIZE</displayName>
-          <description>SPI flash size</description>
-          <addressOffset>0x2C</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>SPIFSIZE</name>
-              <description>SPI flash size</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>32</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>XIP_CMD_W0</name>
-          <displayName>XIP_CMD_W0</displayName>
-          <description>XIP command word 0</description>
-          <addressOffset>0x30</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>XIPR_DUM2</name>
-              <description>XIP read second dummy cycle</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-            <field>
-              <name>XIPR_OPMODE</name>
-              <description>XIP read operate mode</description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>3</bitWidth>
-            </field>
-            <field>
-              <name>XIPR_ADRLEN</name>
-              <description>XIP read address length</description>
-              <bitOffset>11</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>XIPR_INSC</name>
-              <description>XIP read instruction code</description>
-              <bitOffset>12</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>XIP_CMD_W1</name>
-          <displayName>XIP_CMD_W1</displayName>
-          <description>XIP command word 1</description>
-          <addressOffset>0x34</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>XIPW_DUM2</name>
-              <description>XIP write second dummy cycle</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-            <field>
-              <name>XIPW_OPMODE</name>
-              <description>XIP write operate mode</description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>3</bitWidth>
-            </field>
-            <field>
-              <name>XIPW_ADRLEN</name>
-              <description>XIP write address length</description>
-              <bitOffset>11</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>XIPW_INSC</name>
-              <description>XIP write instruction code</description>
-              <bitOffset>12</bitOffset>
-              <bitWidth>8</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>XIP_CMD_W2</name>
-          <displayName>XIP_CMD_W2</displayName>
-          <description>XIP command word 2</description>
-          <addressOffset>0x38</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>XIPR_DCNT</name>
-              <description>XIP read data counter</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>6</bitWidth>
-            </field>
-            <field>
-              <name>XIPR_TCNT</name>
-              <description>XIP continue read cycle counter</description>
-              <bitOffset>8</bitOffset>
-              <bitWidth>7</bitWidth>
-            </field>
-            <field>
-              <name>XIPR_SEL</name>
-              <description>XIP read continue mode select</description>
-              <bitOffset>15</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>XIPW_DCNT</name>
-              <description>XIP write data counter</description>
-              <bitOffset>16</bitOffset>
-              <bitWidth>6</bitWidth>
-            </field>
-            <field>
-              <name>XIPW_TCNT</name>
-              <description>XIP continue write cycle counter</description>
-              <bitOffset>24</bitOffset>
-              <bitWidth>7</bitWidth>
-            </field>
-            <field>
-              <name>XIPW_SEL</name>
-              <description>XIP write continue mode select</description>
-              <bitOffset>31</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>XIP_CMD_W3</name>
-          <displayName>XIP_CMD_W3</displayName>
-          <description>XIP command word 3</description>
-          <addressOffset>0x3C</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-          <fields>
-            <field>
-              <name>BYPASSC</name>
-              <description>Bypass cache function</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-            <field>
-              <name>CSTS</name>
-              <description>Cache status</description>
-              <bitOffset>3</bitOffset>
-              <bitWidth>1</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>REV</name>
-          <displayName>REV</displayName>
-          <description>Revision</description>
-          <addressOffset>0x50</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00010500</resetValue>
-          <fields>
-            <field>
-              <name>REVISION</name>
-              <description>Revision number</description>
-              <bitOffset>0</bitOffset>
-              <bitWidth>31</bitWidth>
-            </field>
-          </fields>
-        </register>
-        <register>
-          <name>DT</name>
-          <displayName>DT</displayName>
-          <description>32/16/8 bit data port register</description>
-          <addressOffset>0x100</addressOffset>
-          <size>0x20</size>
-          <access>read-write</access>
-          <resetValue>0x00000000</resetValue>
-        </register>
+         <register>
+            <name>FPCCR</name>
+            <displayName>FPCCR</displayName>
+            <description>Floating-point context control register</description>
+            <addressOffset>0x0</addressOffset>
+            <size>0x20</size>
+            <access>read-write</access>
+            <resetValue>0x00000000</resetValue>
+            <fields>
+               <field>
+                  <name>LSPACT</name>
+                  <description>LSPACT</description>
+                  <bitOffset>0</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>USER</name>
+                  <description>USER</description>
+                  <bitOffset>1</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>THREAD</name>
+                  <description>THREAD</description>
+                  <bitOffset>3</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>HFRDY</name>
+                  <description>HFRDY</description>
+                  <bitOffset>4</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>MMRDY</name>
+                  <description>MMRDY</description>
+                  <bitOffset>5</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>BFRDY</name>
+                  <description>BFRDY</description>
+                  <bitOffset>6</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>MONRDY</name>
+                  <description>MONRDY</description>
+                  <bitOffset>8</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>LSPEN</name>
+                  <description>LSPEN</description>
+                  <bitOffset>30</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>ASPEN</name>
+                  <description>ASPEN</description>
+                  <bitOffset>31</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+            </fields>
+         </register>
+         <register>
+            <name>FPCAR</name>
+            <displayName>FPCAR</displayName>
+            <description>Floating-point context address register</description>
+            <addressOffset>0x4</addressOffset>
+            <size>0x20</size>
+            <access>read-write</access>
+            <resetValue>0x00000000</resetValue>
+            <fields>
+               <field>
+                  <name>ADDRESS</name>
+                  <description>Location of unpopulated floating-point</description>
+                  <bitOffset>3</bitOffset>
+                  <bitWidth>29</bitWidth>
+               </field>
+            </fields>
+         </register>
+         <register>
+            <name>FPSCR</name>
+            <displayName>FPSCR</displayName>
+            <description>Floating-point status control register</description>
+            <addressOffset>0x8</addressOffset>
+            <size>0x20</size>
+            <access>read-write</access>
+            <resetValue>0x00000000</resetValue>
+            <fields>
+               <field>
+                  <name>IOC</name>
+                  <description>Invalid operation cumulative exception bit</description>
+                  <bitOffset>0</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>DZC</name>
+                  <description>Division by zero cumulative exception bit.</description>
+                  <bitOffset>1</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>OFC</name>
+                  <description>Overflow cumulative exception bit</description>
+                  <bitOffset>2</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>UFC</name>
+                  <description>Underflow cumulative exception bit</description>
+                  <bitOffset>3</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>IXC</name>
+                  <description>Inexact cumulative exception bit</description>
+                  <bitOffset>4</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>IDC</name>
+                  <description>Input denormal cumulative exception bit.</description>
+                  <bitOffset>7</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>RMode</name>
+                  <description>Rounding Mode control field</description>
+                  <bitOffset>22</bitOffset>
+                  <bitWidth>2</bitWidth>
+               </field>
+               <field>
+                  <name>FZ</name>
+                  <description>Flush-to-zero mode control bit:</description>
+                  <bitOffset>24</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>DN</name>
+                  <description>Default NaN mode control bit</description>
+                  <bitOffset>25</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>AHP</name>
+                  <description>Alternative half-precision control bit</description>
+                  <bitOffset>26</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>V</name>
+                  <description>Overflow condition code flag</description>
+                  <bitOffset>28</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>C</name>
+                  <description>Carry condition code flag</description>
+                  <bitOffset>29</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>Z</name>
+                  <description>Zero condition code flag</description>
+                  <bitOffset>30</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+               <field>
+                  <name>N</name>
+                  <description>Negative condition code flag</description>
+                  <bitOffset>31</bitOffset>
+                  <bitWidth>1</bitWidth>
+               </field>
+            </fields>
+         </register>
       </registers>
-    </peripheral>
-    <peripheral derivedFrom="QSPI1">
-      <name>QSPI2</name>
-      <baseAddress>0xA0002000</baseAddress>
-      <interrupt>
-        <name>QSPI2</name>
-        <description>QSPI2 global interrupt</description>
-        <value>91</value>
-      </interrupt>
     </peripheral>
   </peripherals>
 </device>
